@@ -1,0 +1,35 @@
+{
+  "name": "Profile Update",
+  "description": "Update a stored user profile with new email, then save the final snapshot.",
+  "components": [
+    {
+      "id": "load_profile",
+      "type": "InputReader",
+      "outputs": ["profile_data"]
+    },
+    {
+      "id": "apply_update",
+      "type": "Processor",
+      "inputs": ["profile_data"],
+      "outputs": ["updated_profile"],
+      "logic": "Merge update fields into profile data. Overwrite only the fields present in update."
+    },
+    {
+      "id": "save_snapshot",
+      "type": "OutputWriter",
+      "inputs": ["updated_profile"],
+      "outputs": ["final_snapshot"]
+    }
+  ],
+  "data_flow": [
+    ["load_profile", "apply_update"],
+    ["apply_update", "save_snapshot"]
+  ],
+  "inputs": {
+    "profile": { "name": "Charlie", "email": "old@example.com" },
+    "update":  { "email": "new@example.com" }
+  },
+  "expected_output": {
+    "profile": { "name": "Charlie", "email": "new@example.com" }
+  }
+}

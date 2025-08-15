@@ -1,0 +1,9 @@
+{
+  "customer_id": "CUST-007",
+  "final_total": 8.1,
+  "discount": 0.9,
+  "processed_item_ids": [
+    "Apple",
+    "Orange"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "order": {
+    "customer_id": "CUST-007",
+    "items": [
+      { "id": "Apple",  "qty": 2, "price": 1.50 },
+      { "id": "Banana", "qty": 0, "price": 0.75 },
+      { "id": "Orange", "qty": 3, "price": 2.00 }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Stock Tracking",
+  "description": "Tracks stock for product_A and updates after incoming shipments.",
+  "components": [
+    {
+      "name": "load_initial_stock",
+      "type": "input_reader",
+      "params": {
+        "file": "input.json"
+      }
+    },
+    {
+      "name": "update_stock",
+      "type": "logic",
+      "params": {
+        "updates": [5, 3]
+      }
+    },
+    {
+      "name": "save_final_stock",
+      "type": "output_writer",
+      "params": {
+        "file": "output.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Eligibility Check",
+  "description": "Checks if a user is eligible based on age > 18 and country == 'US'.",
+  "components": [
+    {
+      "name": "load_input",
+      "type": "input_reader",
+      "params": {
+        "file": "input.json"
+      }
+    },
+    {
+      "name": "check_eligibility",
+      "type": "logic",
+      "params": {
+        "rules": {
+          "age_min": 18,
+          "country": "US"
+        }
+      }
+    },
+    {
+      "name": "generate_status_message",
+      "type": "formatter",
+      "params": {
+        "template": "User {name} is {status}."
+      }
+    },
+    {
+      "name": "save_output",
+      "type": "output_writer",
+      "params": {
+        "file": "output.json"
+      }
+    }
+  ]
+}

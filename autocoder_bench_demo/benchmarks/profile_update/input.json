@@ -1,0 +1,9 @@
+{
+  "profile": {
+    "name": "Charlie",
+    "email": "old@example.com"
+  },
+  "update": {
+    "email": "new@example.com"
+  }
+}

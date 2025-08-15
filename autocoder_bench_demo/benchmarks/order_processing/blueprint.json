@@ -1,0 +1,34 @@
+{
+  "name": "Simple Order Processing",
+  "description": "Compute line totals for qty>0, subtotal, conditional 10% discount, final total, and list processed item IDs.",
+  "components": [
+    { "id": "load_order",   "type": "InputReader",  "outputs": ["order"] },
+    { "id": "filter_items", "type": "Processor",    "inputs": ["order"], "outputs": ["valid_items"],
+      "logic": "Select items with qty > 0" },
+    { "id": "line_totals",  "type": "Processor",    "inputs": ["valid_items"], "outputs": ["valid_items_with_totals"],
+      "logic": "line_total = qty * price (round 2dp)" },
+    { "id": "subtotal",     "type": "Processor",    "inputs": ["valid_items_with_totals"], "outputs": ["subtotal"],
+      "logic": "Sum all line_total values" },
+    { "id": "discount",     "type": "Processor",    "inputs": ["subtotal"], "outputs": ["discount"],
+      "logic": "If subtotal >= 5.00 then 10% else 0" },
+    { "id": "final_total",  "type": "Processor",    "inputs": ["subtotal", "discount"], "outputs": ["final_total"],
+      "logic": "final_total = subtotal - discount (round 2dp)" },
+    { "id": "save_result",  "type": "OutputWriter", "inputs": ["customer_id", "final_total", "discount", "processed_item_ids"] }
+  ],
+  "inputs": {
+    "order": {
+      "customer_id": "CUST-007",
+      "items": [
+        { "id": "Apple",  "qty": 2, "price": 1.5 },
+        { "id": "Banana", "qty": 0, "price": 0.75 },
+        { "id": "Orange", "qty": 3, "price": 2.0 }
+      ]
+    }
+  },
+  "expected_output": {
+    "customer_id": "CUST-007",
+    "final_total": 8.10,
+    "discount": 0.90,
+    "processed_item_ids": ["Apple", "Orange"]
+  }
+}
